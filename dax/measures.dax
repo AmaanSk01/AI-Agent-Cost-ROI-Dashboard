@@ -1,0 +1,16 @@
+// AI Agent Cost & ROI — Power BI measures (demo/synthetic data)
+AI Cost = SUM ( ai_agent_usage[ai_cost] )
+Value Saved = SUM ( ai_agent_usage[human_cost_saved] )
+Rework Cost = SUM ( ai_agent_usage[rework_cost] )
+Net Value = [Value Saved] - [AI Cost] - [Rework Cost]
+ROI % = DIVIDE ( [Net Value], [AI Cost] )
+Error Rate % =
+    DIVIDE ( SUM ( ai_agent_usage[errors] ), SUM ( ai_agent_usage[tasks_completed] ) )
+Cost per Task (AI) = DIVIDE ( [AI Cost], SUM ( ai_agent_usage[tasks_completed] ) )
+Losing Agents =
+    COUNTROWS (
+        FILTER (
+            SUMMARIZE ( ai_agent_usage, ai_agent_usage[agent_name] ),
+            [Net Value] < 0
+        )
+    )
