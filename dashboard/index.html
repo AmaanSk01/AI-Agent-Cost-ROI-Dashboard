@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>AI Agent Cost &amp; ROI — Are Your Agents Profitable?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06090e; --bg2:#0a0f16; --panel:#0d141f; --panel2:#101a28;
+  --line:#1c2a3d; --line2:#263850;
+  --ink:#eef4fb; --muted:#93a7bd; --faint:#5f748c;
+  --lime:#b8f135; --cyan:#39d5e8; --amber:#ffb224; --red:#ff5d6c; --violet:#9a7bff;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+::selection{background:var(--lime);color:#0a1206}
+button{font-family:inherit;min-height:40px;cursor:pointer}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.demo-tag{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid #4a3a12;background:#1c1607;
+  padding:6px 11px;border-radius:999px}
+.demo-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:64px 0 0;overflow:hidden;
+  background:
+   linear-gradient(rgba(57,213,232,.045) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(57,213,232,.045) 1px,transparent 1px),
+   radial-gradient(900px 480px at 85% -10%,rgba(57,213,232,.13),transparent 60%),
+   radial-gradient(700px 420px at 0% 110%,rgba(184,241,53,.09),transparent 60%),
+   var(--bg);
+  background-size:56px 56px,56px 56px,auto,auto,auto}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 18px;font-weight:800}
+.hero h1 .hl{color:var(--lime)}
+.hero h1 .hl2{color:var(--cyan)}
+.hero p.lede{font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:var(--muted);margin:0 0 28px;max-width:560px}
+.hero p.lede strong{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;
+  text-decoration:none;border:1px solid transparent;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:#101a04}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:40px}
+.hero-stats .hs b{display:block;font-size:27px;letter-spacing:-.01em}
+.hero-stats .hs span{font-size:12.5px;color:var(--faint)}
+.hero-stats .hs b em{font-style:normal;color:var(--lime)}
+
+/* live console */
+.console{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);
+  border-radius:20px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative}
+.console::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%)}
+.console-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.console-head .t{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.live-dot{display:inline-flex;align-items:center;gap:6px;color:var(--lime);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em}
+.live-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.4s infinite}
+.console .big{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.console .big small{font-size:15px;color:var(--muted);font-weight:600}
+.console .sub{color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+.console .sub b{color:var(--lime)}
+.spark{width:100%;height:86px;display:block}
+.feed{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:9px;min-height:118px}
+.feed-item{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);
+  animation:feedIn .5s ease both}
+.feed-item b{color:var(--ink);font-weight:600}
+.feed-item .amt{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.feed-item .amt.pos{color:var(--lime)} .feed-item .amt.neg{color:var(--red)}
+@keyframes feedIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pipeline{display:block;width:100%;height:64px;margin-top:44px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:84px 0 8px}
+.sec-head{max-width:760px;margin-bottom:36px}
+.sec-head .kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;line-height:1.14;margin:12px 0 12px;font-weight:800}
+.sec-head p{color:var(--muted);line-height:1.65;font-size:16px;margin:0}
+.reveal.in{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* problem */
+.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.leak{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden}
+.leak::after{content:attr(data-n);position:absolute;right:14px;top:6px;font-size:64px;font-weight:800;color:rgba(255,255,255,.045)}
+.leak .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}
+.leak h3{margin:0 0 9px;font-size:19px}
+.leak p{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:14.5px}
+.leak .fig{font-family:"IBM Plex Mono",monospace;font-size:14px}
+.leak .fig b{font-size:21px}
+.ic-red{background:rgba(255,93,108,.13);color:var(--red)}
+.ic-amber{background:rgba(255,178,36,.13);color:var(--amber)}
+.ic-violet{background:rgba(154,123,255,.14);color:var(--violet)}
+
+/* workflow */
+.wf{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px}
+.wf-track{position:relative;margin:14px 6px 8px}
+.wf-line{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line2)}
+.wf-fill{position:absolute;left:0;top:27px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .7s ease;width:0}
+.wf-packet{position:absolute;top:19px;left:0;width:18px;height:18px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 0 6px rgba(184,241,53,.18),0 0 22px rgba(184,241,53,.7);transition:left .7s cubic-bezier(.6,0,.2,1);transform:translateX(-50%);z-index:2}
+.wf-steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.wf-step{background:none;border:0;color:var(--faint);padding:0 4px;text-align:center;min-height:44px}
+.wf-step .dot{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;border:1.5px solid var(--line2);
+  background:var(--bg2);display:grid;place-items:center;color:var(--muted);transition:all .35s;position:relative;z-index:1}
+.wf-step .lbl{font-size:13.5px;font-weight:700;color:var(--muted);transition:color .3s}
+.wf-step .tm{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint)}
+.wf-step.active .dot{border-color:var(--lime);color:var(--lime);background:#16220a;transform:scale(1.1)}
+.wf-step.active .lbl{color:var(--ink)}
+.wf-step.done .dot{border-color:var(--cyan);color:var(--cyan)}
+.wf-detail{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.wf-detail h3{margin:0 0 7px;font-size:19px}
+.wf-detail p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px;max-width:640px}
+.wf-metric{text-align:right}
+.wf-metric b{display:block;font-size:30px;color:var(--lime);letter-spacing:-.01em}
+.wf-metric span{font-size:12px;color:var(--faint)}
+.wf-controls{display:flex;gap:10px;margin-top:18px;align-items:center}
+.chip-btn{background:var(--bg2);border:1px solid var(--line2);color:var(--muted);border-radius:999px;
+  padding:9px 18px;font-weight:700;font-size:13.5px;transition:all .2s}
+.chip-btn:hover{color:var(--ink);border-color:var(--cyan)}
+.chip-btn.on{background:var(--lime);border-color:var(--lime);color:#101a04}
+
+/* journey */
+.journey-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.j-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.j-card h3{margin:0 0 4px;font-size:18px}
+.j-card .cap{color:var(--faint);font-size:13px;margin:0 0 20px}
+.tl{position:relative;padding-left:26px;display:grid;gap:20px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--lime))}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--cyan)}
+.tl-item:last-child::before{border-color:var(--lime);background:var(--lime)}
+.tl-item .when{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+.tl-item h4{margin:3px 0 4px;font-size:15.5px}
+.tl-item p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.path-toggle{display:flex;gap:8px;margin-bottom:22px}
+.vs-row{margin-bottom:20px}
+.vs-row .vr-head{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px}
+.vs-row .vr-head span{color:var(--muted)} .vs-row .vr-head b{font-family:"IBM Plex Mono",monospace}
+.bar-track{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .8s cubic-bezier(.6,0,.2,1)}
+.j-verdict{background:#12200a;border:1px solid #2c4a12;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.6;color:#d8f5b0}
+.j-verdict b{color:var(--lime)}
+
+@media(max-width:940px){
+  .hero-grid,.journey-grid{grid-template-columns:1fr}
+  .leaks{grid-template-columns:1fr}
+  .wf-detail{grid-template-columns:1fr}.wf-metric{text-align:left}
+  section{padding:60px 0 4px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding-top:40px}
+  .wf{padding:20px 14px}
+  .wf-step .dot{width:42px;height:42px}
+  .wf-line,.wf-fill{top:21px}.wf-packet{top:13px}
+  .wf-step .lbl{font-size:11px}.wf-step .tm{display:none}
+  .hero-stats{gap:22px}
+  .console .big{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Page sections"><div class="wrap"><div class="topnav-inner" id="topNav">
+  <a href="#problem" class="hide-s">Problem</a>
+  <a href="#workflow">Workflow</a>
+  <a href="#journey" class="hide-s">Journey</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#insights" class="hide-s">Insights</a>
+  <a href="#simulator">Simulator</a>
+  <a href="#recommendations">Actions</a>
+</div></div></nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="demo-tag">Demo data · Synthetic company</span>
+        <h1>Your AI agents are busy.<br>Are they <span class="hl">profitable</span> — or quietly <span class="hl2">leaking money?</span></h1>
+        <p class="lede">Every company is deploying AI agents. Almost none can answer the only question that matters: <strong>what does each agent cost, what does it save, and where is it losing money?</strong> This dashboard does — agent by agent, dollar by dollar.</p>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="#dashboard">Open the dashboard ↓</a>
+          <a class="btn btn-ghost" href="#journey">Follow one task →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><b><em data-count="8">0</em></b><span>agents tracked</span></div>
+          <div class="hs"><b data-count="130800" data-fmt="k">0</b><span>tasks automated · 6 mo</span></div>
+          <div class="hs"><b data-count="11120" data-fmt="k">0</b><span>human hours returned</span></div>
+        </div>
+      </div>
+
+      <div class="console" aria-label="Demo live agent value console">
+        <div class="console-head">
+          <span class="t">Net value created · Jun–Nov</span>
+          <span class="live-dot">DEMO FEED</span>
+        </div>
+        <div class="big">$<span data-count="184">0</span>k <small>net of all AI costs</small></div>
+        <p class="sub">ROI <b>+83%</b> on $223k of agent spend — but <b style="color:var(--red)">2 of 8 agents lose money</b> overall.</p>
+        <svg class="spark" viewBox="0 0 520 86" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b8f135" stop-opacity=".35"/><stop offset="1" stop-color="#b8f135" stop-opacity="0"/>
+          </linearGradient></defs>
+          <path d="M0,74 L86,68 L173,58 L260,47 L346,34 L433,20 L520,8 L520,86 L0,86 Z" fill="url(#sg)"/>
+          <path id="sparkLine" d="M0,74 L86,68 L173,58 L260,47 L346,34 L433,20 L520,8" fill="none" stroke="#b8f135" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="520" cy="8" r="4" fill="#b8f135"/>
+        </svg>
+        <div class="feed" id="feedList" aria-live="off"></div>
+      </div>
+    </div>
+
+    <svg class="pipeline" viewBox="0 0 1240 64" preserveAspectRatio="none" aria-hidden="true">
+      <path id="pipePath" d="M0,44 C220,44 300,14 520,22 C740,30 820,50 1040,40 C1130,36 1190,30 1240,30"
+        fill="none" stroke="#263850" stroke-width="1.5" stroke-dasharray="5 7"/>
+      <circle r="4" fill="#39d5e8"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#pipePath"/></animateMotion></circle>
+      <circle r="3.5" fill="#b8f135"><animateMotion dur="7s" begin="-2.4s" repeatCount="indefinite"><mpath href="#pipePath"/></animateMotion></circle>
+      <circle r="3" fill="#ffb224"><animateMotion dur="7s" begin="-4.8s" repeatCount="indefinite"><mpath href="#pipePath"/></animateMotion></circle>
+    </svg>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+</header>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The problem</span>
+      <h2>AI spend is easy to start. Almost impossible to see clearly.</h2>
+      <p>Token bills arrive as one lump sum. Savings live in someone else's spreadsheet. Errors surface as angry customers. Three leaks hide inside every agent programme — here is what they cost this demo company in six months.</p>
+    </div>
+    <div class="leaks">
+      <article class="leak reveal" data-n="01">
+        <div class="ic ic-red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 6.5c-.8-1.4-2.7-2-5-2-3 0-5 1.6-5 3.8 0 5.4 10 2.7 10 7.4 0 2.2-2 3.8-5 3.8-2.5 0-4.4-.9-5.2-2.4"/></svg></div>
+        <h3>Token burn nobody owns</h3>
+        <p>Two agents consume 47% of all AI spend. One of them — Voice Triage — costs more per task than the human it replaced. Nobody noticed, because the bill is never split by agent.</p>
+        <div class="fig"><b style="color:var(--red)">−$13.1k</b> net from one agent in 6 months</div>
+      </article>
+      <article class="leak reveal" data-n="02">
+        <div class="ic ic-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg></div>
+        <h3>Silent errors, loud rework</h3>
+        <p>An agent that is 92% right sounds great — until humans spend their Fridays fixing the other 8%. Rework cost is real, recurring, and almost never charged back to the agent.</p>
+        <div class="fig"><b style="color:var(--amber)">$31.6k</b> spent fixing agent mistakes</div>
+      </article>
+      <article class="leak reveal" data-n="03">
+        <div class="ic ic-violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8.5 11h5"/></svg></div>
+        <h3>Savings nobody can prove</h3>
+        <p>"The agents save us time" doesn't survive a finance review. Without cost-per-task vs human-per-task, every renewal becomes an argument instead of a decision.</p>
+        <div class="fig"><b style="color:var(--violet)">11,120 hrs</b> returned — finally priced</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">How an agent earns its keep</span>
+      <h2>One task, five checkpoints, a price tag on every step.</h2>
+      <p>Watch a single customer request travel through the system. Each stage logs its cost and its value — that log is what makes the dashboard below possible. Tap any stage.</p>
+    </div>
+    <div class="wf reveal">
+      <div class="wf-track">
+        <div class="wf-line"></div><div class="wf-fill" id="wfFill"></div>
+        <div class="wf-packet" id="wfPacket"></div>
+        <div class="wf-steps" id="wfSteps"></div>
+      </div>
+      <div class="wf-detail">
+        <div><h3 id="wfTitle"></h3><p id="wfDesc"></p></div>
+        <div class="wf-metric"><b id="wfMetric"></b><span id="wfMetricLbl"></span></div>
+      </div>
+      <div class="wf-controls">
+        <button class="chip-btn on" id="wfPlay" type="button">❚❚ Pause journey</button>
+        <span class="mono" style="font-size:12px;color:var(--faint)">DEMO WORKFLOW · SUPPORT COPILOT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The agent journey</span>
+      <h2>Follow one refund request. Then compare it with the human path.</h2>
+      <p>Zoom out and ROI is a percentage. Zoom in and it's thousands of small journeys like this one — each with a time, a cost, and occasionally a mistake.</p>
+    </div>
+    <div class="journey-grid">
+      <div class="j-card reveal">
+        <h3>Ticket #48,213 — "Where is my refund?"</h3>
+        <p class="cap">Support Copilot · demo trace</p>
+        <div class="tl">
+          <div class="tl-item"><span class="when">00:00 · Arrives</span><h4>Customer message lands</h4><p>WhatsApp message at 11:42 pm. No human is on shift — the old path waits until morning.</p></div>
+          <div class="tl-item"><span class="when">00:04 · Understands</span><h4>Intent + sentiment detected</h4><p>Refund status, mildly frustrated. Agent pulls order, payment and courier records in parallel.</p></div>
+          <div class="tl-item"><span class="when">00:11 · Acts</span><h4>Answer drafted with proof</h4><p>"Refund of $42 released Tuesday, lands by Friday" — with the bank reference attached, in the customer's language.</p></div>
+          <div class="tl-item"><span class="when">00:13 · Checked</span><h4>Guardrail verifies every claim</h4><p>Amount, date and reference cross-checked against source systems before sending. Mismatch = human handoff.</p></div>
+          <div class="tl-item"><span class="when">00:14 · Resolved</span><h4>Closed, costed, logged</h4><p>Customer replies "thanks". Total agent cost $0.79. The human path costs $2.00 and takes until 9 am.</p></div>
+        </div>
+      </div>
+      <div class="j-card reveal">
+        <h3>Same task, two paths</h3>
+        <p class="cap">Per-task averages · Support Copilot · demo</p>
+        <div class="path-toggle" role="group" aria-label="Compare path">
+          <button class="chip-btn on" type="button" data-path="ai">AI agent path</button>
+          <button class="chip-btn" type="button" data-path="human">Human path</button>
+        </div>
+        <div id="vsBars"></div>
+        <div class="j-verdict" id="jVerdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- DASHBOARD ---------- */
+.dash-shell{background:linear-gradient(180deg,#0b1220,#080d15);border:1px solid var(--line2);
+  border-radius:24px;padding:28px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.dash-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.dash-top h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.dash-top p{margin:5px 0 0;color:var(--faint);font-size:13px}
+.dept-filter{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi .kl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-family:"IBM Plex Mono",monospace}
+.kpi .kv{font-size:31px;font-weight:800;letter-spacing:-.02em;margin:7px 0 4px}
+.kpi .ks{font-size:12.5px;color:var(--muted);line-height:1.45}
+.kpi.hero-kpi{background:linear-gradient(150deg,#1a2b08,#101c06);border-color:#3a5c14}
+.kpi.hero-kpi .kv{color:var(--lime)}
+.kpi .kv.red{color:var(--red)} .kpi .kv.cyan{color:var(--cyan)} .kpi .kv.amber{color:var(--amber)}
+.chart-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-bottom:14px;align-items:start}
+.chart-grid.eq{grid-template-columns:1fr 1fr}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h4{margin:0 0 3px;font-size:16px}
+.panel .cap{color:var(--faint);font-size:12.5px;margin:0 0 16px;line-height:1.5}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg.chart{width:100%;height:auto;display:block}
+.axis-t{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:#5f748c}
+.val-t{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:#c9d8ea}
+.row-t{font-size:12px;fill:#c9d8ea;font-family:"Sora",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);padding:10px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.agent-name{font-weight:700}
+.agent-dept{color:var(--faint);font-size:12px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.good{background:rgba(184,241,53,.13);color:var(--lime)}
+.pill.warn{background:rgba(255,178,36,.13);color:var(--amber)}
+.pill.bad{background:rgba(255,93,108,.14);color:var(--red)}
+.roi-pos{color:var(--lime);font-weight:700}.roi-neg{color:var(--red);font-weight:700}
+.table-scroll{overflow-x:auto}
+@media(max-width:940px){.kpis{grid-template-columns:1fr 1fr}.chart-grid,.chart-grid.eq{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .dash-shell{padding:18px 14px}
+  .kpi .kv{font-size:24px}
+  /* table becomes stacked cards */
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--bg2)}
+  td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px}
+  td::before{content:attr(data-l);color:var(--faint);font-size:11px;font-family:"IBM Plex Mono",monospace;
+    letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+  td:first-child{display:block}td:first-child::before{content:""}
+  td.num{text-align:right}
+}
+
+/* insights + recommendations */
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.insight{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.insight .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.insight h3{margin:10px 0 8px;font-size:17.5px;line-height:1.35}
+.insight p{margin:0;color:var(--muted);font-size:14px;line-height:1.62}
+.insight p b{color:var(--ink)}
+.recs{display:grid;gap:12px}
+.rec{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.rec .rank{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;
+  background:var(--bg2);border:1px solid var(--line2);color:var(--lime)}
+.rec h3{margin:0 0 5px;font-size:16.5px}
+.rec p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.rec .impact{text-align:right;white-space:nowrap}
+.rec .impact b{display:block;font-size:20px;color:var(--lime)}
+.rec .impact span{font-size:11.5px;color:var(--faint)}
+.effort{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);margin-left:8px;vertical-align:2px}
+@media(max-width:940px){.insight-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.rec{grid-template-columns:44px 1fr}.rec .impact{grid-column:2;text-align:left}}
+
+/* simulator */
+.sim{background:linear-gradient(150deg,#0d1a12,#0a1119 55%);border:1px solid #24402a;border-radius:22px;padding:30px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:36px}
+.sim h3{margin:0 0 6px;font-size:21px}
+.sim .cap{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}
+.slider-row{margin-bottom:22px}
+.slider-row .sr-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px}
+.slider-row .sr-head b{font-family:"IBM Plex Mono",monospace;color:var(--lime)}
+.slider-row .sr-sub{font-size:12px;color:var(--faint);margin-top:6px}
+input[type=range]{width:100%;height:36px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--lime);margin-top:-9px;box-shadow:0 0 0 5px rgba(184,241,53,.18)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--lime)}
+.sim-out{background:rgba(6,10,8,.55);border:1px solid #24402a;border-radius:18px;padding:24px;align-self:start}
+.sim-out .so-l{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.sim-out .so-v{font-size:44px;font-weight:800;color:var(--lime);letter-spacing:-.02em;margin:8px 0 4px}
+.sim-out .so-d{font-size:14px;color:var(--muted);line-height:1.6}
+.sim-out .so-d b{color:var(--ink)}
+.sim-break{margin-top:18px;border-top:1px solid #1d3323;padding-top:14px;display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.sim-break div{display:flex;justify-content:space-between}
+.sim-break b{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+@media(max-width:860px){.sim{grid-template-columns:1fr;padding:22px 18px}}
+
+/* ---------- NAV + TICKER ---------- */
+.topnav{position:sticky;top:12px;z-index:60;margin-top:14px}
+.topnav-inner{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;background:rgba(10,15,22,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);
+  border-radius:999px;padding:6px;width:fit-content;margin:0 auto;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.topnav a{text-decoration:none;font-size:13px;font-weight:700;color:var(--muted);padding:8px 14px;border-radius:999px;transition:all .2s}
+.topnav a:hover{color:var(--ink)}
+.topnav a.on{background:var(--lime);color:#101a04}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:36px;overflow:hidden;
+  background:rgba(13,20,31,.55);padding:11px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:tick 38s linear infinite;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker-track b{color:var(--ink)} .ticker-track .pos{color:var(--lime)} .ticker-track .neg{color:var(--red)}
+@media(max-width:640px){.topnav a{padding:7px 10px;font-size:12px}.topnav a.hide-s{display:none}}
+
+/* ---------- DASHBOARD EXTRAS ---------- */
+.dash-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search-box{flex:1 1 220px;display:flex;align-items:center;gap:9px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:44px}
+.search-box svg{flex:none;color:var(--faint)}
+.search-box input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-family:inherit;font-size:14px;min-height:42px;min-width:0}
+.search-box input::placeholder{color:var(--faint)}
+.tool-btn{background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:12px;
+  padding:10px 16px;font-weight:700;font-size:13.5px;transition:all .2s}
+.tool-btn:hover{border-color:var(--lime);color:var(--lime)}
+th[data-sort]{cursor:pointer;user-select:none}
+th[data-sort]:hover{color:var(--cyan)}
+th.sorted{color:var(--lime)}
+th.sorted::after{content:attr(data-dir);margin-left:5px}
+.agent-link{background:none;border:0;padding:0;color:var(--ink);font-weight:700;font-size:14px;text-align:left;min-height:0}
+.agent-link:hover{color:var(--lime);text-decoration:underline}
+tr.row-sel td{background:rgba(184,241,53,.05)}
+.donut-wrap{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}
+.donut-legend{display:grid;gap:8px;font-size:13px}
+.donut-legend div{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.donut-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.donut-legend b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-weight:500}
+.heat{display:grid;gap:5px}
+.heat-row{display:grid;grid-template-columns:104px repeat(6,1fr);gap:5px;align-items:stretch}
+.heat-name{font-size:12px;color:var(--muted);display:flex;align-items:center;line-height:1.25;padding-right:4px}
+.heat-cell{border-radius:8px;min-height:34px;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;
+  font-size:11px;color:var(--ink);border:1px solid rgba(255,255,255,.04)}
+.heat-head{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);text-align:center;letter-spacing:.08em}
+.bubble{cursor:pointer}
+.bubble:hover{stroke:#eef4fb;stroke-width:2}
+.detail{margin-top:14px;background:linear-gradient(150deg,#101a28,#0b1220);border:1px solid var(--line2);
+  border-radius:16px;padding:22px}
+.detail-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+.detail-head h4{margin:0;font-size:20px}
+.detail-head p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:560px}
+.agent-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.agent-chips .chip-btn{padding:7px 13px;font-size:12.5px;min-height:36px}
+.detail-grid{display:grid;grid-template-columns:200px 1fr 1.15fr;gap:22px;align-items:center}
+.gauge-wrap{text-align:center}
+.gauge-wrap .g-lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+.detail-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.detail-stats .ds span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-family:"IBM Plex Mono",monospace}
+.detail-stats .ds b{font-size:19px;letter-spacing:-.01em}
+.next-action{background:#12200a;border:1px solid #2c4a12;border-radius:12px;padding:13px 15px;
+  font-size:13.5px;line-height:1.55;color:#d8f5b0;margin-top:16px}
+.next-action.bad{background:#2a1015;border-color:#5c1f2a;color:#ffc9cf}
+.next-action b{color:var(--lime)} .next-action.bad b{color:var(--red)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:#16220a;border:1px solid #3a5c14;color:#e6f9c8;
+  padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;opacity:0;
+  transition:all .35s cubic-bezier(.6,0,.2,1);pointer-events:none;box-shadow:0 18px 44px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:940px){.detail-grid{grid-template-columns:1fr 1fr}.donut-wrap{grid-template-columns:160px 1fr}}
+@media(max-width:560px){
+  .detail-grid{grid-template-columns:1fr}.gauge-wrap{margin:0 auto}
+  .donut-wrap{grid-template-columns:1fr}.donut-wrap svg{margin:0 auto}
+  .heat-row{grid-template-columns:64px repeat(6,1fr)}
+  .heat-name{font-size:10.5px}.heat-cell{font-size:9px;min-height:30px;border-radius:6px}
+  tr.row-sel{border-color:#3a5c14}
+}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:34px 0 44px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{color:var(--faint);font-size:13px;line-height:1.65;max-width:640px;margin:0}
+footer .sig{font-weight:700;color:var(--muted);font-size:14px}
+footer .sig span{color:var(--lime)}
+</style>
+
+<!-- ================= DASHBOARD ================= -->
+<section id="dashboard">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The dashboard</span>
+      <h2>Every agent. Every dollar. One honest number.</h2>
+      <p>Filter by department — every KPI, chart and row below recalculates from the same demo dataset. Net value = labour avoided + 30% margin on influenced revenue − AI spend − rework cost.</p>
+    </div>
+
+    <div class="dash-shell reveal">
+      <div class="dash-top">
+        <div>
+          <h3>Agent P&amp;L · Jun–Nov 2026</h3>
+          <p><span class="demo-tag" style="padding:3px 9px">Demo data</span>&nbsp; Synthetic company · USD · 6 months</p>
+        </div>
+        <div class="dept-filter" role="group" aria-label="Filter by department">
+          <button class="chip-btn on" type="button" data-dept="All">All departments</button>
+          <button class="chip-btn" type="button" data-dept="Support">Support</button>
+          <button class="chip-btn" type="button" data-dept="Sales">Sales</button>
+          <button class="chip-btn" type="button" data-dept="Operations">Operations</button>
+          <button class="chip-btn" type="button" data-dept="Finance">Finance</button>
+        </div>
+      </div>
+
+      <div class="dash-tools">
+        <label class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="agentSearch" placeholder="Search agents in the leaderboard…" aria-label="Search agents">
+        </label>
+        <button class="tool-btn" type="button" id="btnCsv">↓ Download CSV</button>
+        <button class="tool-btn" type="button" id="btnCopy">Copy executive summary</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi hero-kpi"><div class="kl">Net value created</div><div class="kv" id="kNet">—</div><div class="ks" id="kNetSub">—</div></div>
+        <div class="kpi"><div class="kl">ROI on AI spend</div><div class="kv cyan" id="kRoi">—</div><div class="ks" id="kRoiSub">—</div></div>
+        <div class="kpi"><div class="kl">AI spend</div><div class="kv" id="kSpend">—</div><div class="ks" id="kSpendSub">—</div></div>
+        <div class="kpi"><div class="kl">Hours returned</div><div class="kv amber" id="kHours">—</div><div class="ks" id="kHoursSub">—</div></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="kl">Labour cost avoided</div><div class="kv" id="kSave">—</div><div class="ks" id="kSaveSub">—</div></div>
+        <div class="kpi"><div class="kl">Revenue influenced</div><div class="kv" id="kRev">—</div><div class="ks" id="kRevSub">—</div></div>
+        <div class="kpi"><div class="kl">Error rate</div><div class="kv red" id="kErr">—</div><div class="ks" id="kErrSub">—</div></div>
+        <div class="kpi"><div class="kl">Cost per task</div><div class="kv cyan" id="kCpt">—</div><div class="ks" id="kCptSub">—</div></div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="panel">
+          <h4>Monthly spend vs labour saved</h4>
+          <p class="cap">Savings compound as agents learn; spend grows slower. The gap between the bars is the business case.</p>
+          <div class="legend"><span><i style="background:#39d5e8"></i>AI spend</span><span><i style="background:#b8f135"></i>Labour avoided</span></div>
+          <div id="chartMonthly"></div>
+        </div>
+        <div class="panel">
+          <h4>Where the net value comes from</h4>
+          <p class="cap">Waterfall from gross gains to the honest net — rework and spend included, nothing hidden.</p>
+          <div id="chartWaterfall"></div>
+        </div>
+      </div>
+
+      <div class="chart-grid eq">
+        <div class="panel">
+          <h4>Human vs AI — cost per task</h4>
+          <p class="cap">The single most important comparison. Where the cyan bar passes the grey bar, the agent destroys value.</p>
+          <div class="legend"><span><i style="background:#5f748c"></i>Human</span><span><i style="background:#39d5e8"></i>AI agent</span></div>
+          <div id="chartHuman"></div>
+        </div>
+        <div class="panel">
+          <h4>Error rate by agent</h4>
+          <p class="cap">Share of tasks needing human correction. Above the 5% line, rework starts eating the savings.</p>
+          <div class="legend"><span><i style="background:#ffb224"></i>Under 5%</span><span><i style="background:#ff5d6c"></i>Over 5% — fix first</span></div>
+          <div id="chartErrors"></div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="panel">
+          <h4>Cumulative net value</h4>
+          <p class="cap">Monthly net (bars) stacking into the running total (line). The slope steepens as savings compound faster than spend.</p>
+          <div class="legend"><span><i style="background:#39d5e8"></i>Monthly net</span><span><i style="background:#b8f135"></i>Cumulative</span></div>
+          <div id="chartCumulative"></div>
+        </div>
+        <div class="panel">
+          <h4>Where the AI spend goes</h4>
+          <p class="cap">Share of total spend by agent. The biggest slice is not the most profitable agent — that mismatch is the story.</p>
+          <div id="chartDonut"></div>
+        </div>
+      </div>
+
+      <div class="chart-grid eq">
+        <div class="panel">
+          <h4>ROI vs error rate</h4>
+          <p class="cap">Each bubble is an agent, sized by task volume. Top-left is the dream; bottom-right is where money leaks. Tap a bubble to inspect it.</p>
+          <div class="legend"><span><i style="background:#39d5e8"></i>Support</span><span><i style="background:#b8f135"></i>Sales</span><span><i style="background:#ffb224"></i>Operations</span><span><i style="background:#9a7bff"></i>Finance</span></div>
+          <div id="chartScatter"></div>
+        </div>
+        <div class="panel">
+          <h4>Monthly net value heatmap</h4>
+          <p class="cap">Every agent, every month. Green earns, red leaks — Voice Triage never turns positive, while Report Builder only recovers late in the period.</p>
+          <div id="chartHeatmap"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>Agent leaderboard</h4>
+        <p class="cap">Ranked by net value — click any column to re-sort, click an agent name to inspect it below. Two agents are underwater; the dashboard's job is to make that impossible to ignore.</p>
+        <div class="table-scroll">
+        <table>
+          <thead><tr>
+            <th data-sort="name">Agent</th><th class="num" data-sort="tasks">Tasks</th><th class="num" data-sort="cost">AI spend</th>
+            <th class="num" data-sort="saved">Saved</th><th class="num" data-sort="revenue">Revenue</th><th class="num" data-sort="err">Errors</th>
+            <th class="num" data-sort="net">Net value</th><th class="num" data-sort="roi">ROI</th><th data-sort="net">Status</th>
+          </tr></thead>
+          <tbody id="agentRows"></tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="detail" id="agentDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section id="insights">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Insights</span>
+      <h2>What the numbers are actually saying.</h2>
+      <p>Computed live from the same demo dataset as the dashboard — change the department filter above and these rewrite themselves.</p>
+    </div>
+    <div class="insight-grid" id="insightGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SIMULATOR ================= -->
+<section id="simulator">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Scenario simulator</span>
+      <h2>Drag the levers. See what next year could look like.</h2>
+      <p>Three levers finance actually controls: automate more, pay less per token, make fewer mistakes. Annualised from the current demo run-rate.</p>
+    </div>
+    <div class="sim reveal">
+      <div>
+        <h3>Your levers</h3>
+        <p class="cap">Start from a preset or drag the sliders — every change updates the projection instantly. No black box; the maths is itemised on the right.</p>
+        <div class="presets" role="group" aria-label="Scenario presets">
+          <button class="chip-btn" type="button" data-preset="5,10,15">Conservative</button>
+          <button class="chip-btn on" type="button" data-preset="15,20,30">Balanced</button>
+          <button class="chip-btn" type="button" data-preset="35,40,60">Aggressive</button>
+          <button class="chip-btn" type="button" data-preset="0,0,0">Do nothing</button>
+        </div>
+        <div class="slider-row">
+          <div class="sr-head"><span>Automate more work</span><b id="simCovVal">+15%</b></div>
+          <input type="range" id="simCov" min="0" max="40" value="15" aria-label="Automate more work percent">
+          <div class="sr-sub">More tasks routed to agents that already prove profitable.</div>
+        </div>
+        <div class="slider-row">
+          <div class="sr-head"><span>Cut model / token cost</span><b id="simCostVal">−20%</b></div>
+          <input type="range" id="simCost" min="0" max="50" value="20" aria-label="Cut model cost percent">
+          <div class="sr-sub">Smaller models for simple tasks, caching, prompt trimming.</div>
+        </div>
+        <div class="slider-row" style="margin-bottom:0">
+          <div class="sr-head"><span>Reduce agent errors</span><b id="simErrVal">−30%</b></div>
+          <input type="range" id="simErr" min="0" max="70" value="30" aria-label="Reduce errors percent">
+          <div class="sr-sub">Guardrails, evals and human-in-the-loop on risky steps.</div>
+        </div>
+      </div>
+      <div class="sim-out">
+        <div class="so-l">Projected net value · next 12 months</div>
+        <div class="so-v" id="simNet">—</div>
+        <div class="so-d" id="simDelta">—</div>
+        <div class="sim-break">
+          <div><span>Extra labour avoided</span><b id="simB1">—</b></div>
+          <div><span>Token cost saved</span><b id="simB2">—</b></div>
+          <div><span>Rework avoided</span><b id="simB3">—</b></div>
+          <div><span>Projected AI spend</span><b id="simSpend">—</b></div>
+          <div><span>Projected ROI</span><b id="simRoi">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECOMMENDATIONS ================= -->
+<section id="recommendations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Recommendations</span>
+      <h2>Do these five things, in this order.</h2>
+      <p>Ranked by money recovered per unit of effort — each one traces back to a number on the dashboard above.</p>
+    </div>
+    <div class="recs">
+      <article class="rec reveal"><div class="rank">1</div>
+        <div><h3>Fix or pause Voice Triage <span class="effort">Low effort</span></h3>
+        <p>It loses <b id="recVoice" style="color:var(--ink)">—</b> over six months at a 7.8% error rate — the only agent whose cost per task beats the human's. Route calls to a smaller model with human confirmation, or pause it until accuracy clears 95%.</p></div>
+        <div class="impact"><b>+$26k/yr</b><span>leak stopped</span></div></article>
+      <article class="rec reveal"><div class="rank">2</div>
+        <div><h3>Scale the two revenue agents <span class="effort">Medium effort</span></h3>
+        <p>Outreach and Lead Qualifier influence $235k of revenue on $67k of spend. They are capacity-constrained, not demand-constrained — doubling their task volume is the highest-return move available.</p></div>
+        <div class="impact"><b>+$160k/yr</b><span>margin upside</span></div></article>
+      <article class="rec reveal"><div class="rank">3</div>
+        <div><h3>Put a guardrail on Report Builder <span class="effort">Low effort</span></h3>
+        <p>A 6.9% error rate turns a good idea into a net loss. A verification step that re-checks every figure against source data costs ~4% more tokens and removes most of the rework.</p></div>
+        <div class="impact"><b>+$5k/yr</b><span>rework removed</span></div></article>
+      <article class="rec reveal"><div class="rank">4</div>
+        <div><h3>Renegotiate model routing <span class="effort">Medium effort</span></h3>
+        <p>62% of tasks are simple lookups running on premium models. Routing by difficulty — small model first, escalate only when unsure — typically cuts token spend 20–35% with no quality loss.</p></div>
+        <div class="impact"><b>+$90k/yr</b><span>spend avoided</span></div></article>
+      <article class="rec reveal"><div class="rank">5</div>
+        <div><h3>Charge rework back to each agent <span class="effort">Process change</span></h3>
+        <p>Make this dashboard the monthly review. When every agent carries its own error cost, teams fix accuracy before scaling volume — and finance stops arguing about whether AI "works".</p></div>
+        <div class="impact"><b>$63k/yr</b><span>error tax exposed</span></div></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <p><span class="demo-tag" style="padding:3px 9px">Demo data</span><br><br>
+    All figures are synthetic and illustrative — a fictional company's eight agents over Jun–Nov 2026.
+    Methodology: net value = labour cost avoided + 30% gross margin on influenced revenue − AI spend
+    (models, tools, infrastructure) − rework cost (error tasks × $6 average correction cost).
+    Built to show how agent ROI <em>should</em> be measured, not to report a real company's results.</p>
+    <div class="sig">AI Agent Cost &amp; ROI<br><span>Portfolio project · Demo</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============ DEMO DATASET (single source of truth) ============ */
+var AGENTS = [
+ {name:"Support Copilot",  dept:"Support",    tasks:48200, cost:38000, saved:96200, revenue:12400,  err:0.031, hours:3210},
+ {name:"Voice Triage",     dept:"Support",    tasks:21300, cost:58000, saved:51900, revenue:9800,   err:0.078, hours:1980},
+ {name:"Outreach Agent",   dept:"Sales",      tasks:12800, cost:46000, saved:58400, revenue:148600, err:0.054, hours:1740},
+ {name:"Lead Qualifier",   dept:"Sales",      tasks:9400,  cost:21000, saved:31700, revenue:86200,  err:0.042, hours:980},
+ {name:"Invoice Agent",    dept:"Operations", tasks:18600, cost:16000, saved:44100, revenue:3200,   err:0.018, hours:1420},
+ {name:"Report Builder",   dept:"Operations", tasks:6200,  cost:19000, saved:19800, revenue:0,      err:0.069, hours:530},
+ {name:"Collections Agent",dept:"Finance",    tasks:5400,  cost:14000, saved:18200, revenue:54700,  err:0.026, hours:540},
+ {name:"Expense Auditor",  dept:"Finance",    tasks:8900,  cost:11000, saved:22600, revenue:4100,   err:0.014, hours:720}
+];
+var MARGIN = 0.30, FIX_COST = 6;
+AGENTS.forEach(function(a){
+  a.rework = a.tasks * a.err * FIX_COST;
+  a.net = a.saved + MARGIN*a.revenue - a.cost - a.rework;
+  a.roi = a.net / a.cost;
+});
+var MONTHS = ["Jun","Jul","Aug","Sep","Oct","Nov"];
+var COST_W = [0.13,0.14,0.16,0.17,0.19,0.21];
+var SAVE_W = [0.09,0.12,0.14,0.18,0.22,0.25];
+
+function sum(list,key){return list.reduce(function(s,a){return s+a[key];},0);}
+function fmt$(v){var s=v<0?"−":"";v=Math.abs(v);
+  if(v>=1000)return s+"$"+(v/1000).toFixed(v>=100000?0:1).replace(/\.0$/,"")+"k";
+  return s+"$"+Math.round(v);}
+function fmtFull(v){return (v<0?"−$":"$")+Math.abs(Math.round(v)).toLocaleString("en-US");}
+function fmtN(v){return Math.round(v).toLocaleString("en-US");}
+function pct(v,d){return (v*100).toFixed(d==null?1:d)+"%";}
+function el(id){return document.getElementById(id);}
+var DEPT_COLORS={Support:"#39d5e8",Sales:"#b8f135",Operations:"#ffb224",Finance:"#9a7bff"};
+var PALETTE=["#39d5e8","#b8f135","#ffb224","#9a7bff","#ff5d6c","#4ade80","#f472b6","#60a5fa"];
+var SHORT={"Support Copilot":"Support","Voice Triage":"Voice","Outreach Agent":"Outreach",
+ "Lead Qualifier":"Lead Qual.","Invoice Agent":"Invoice","Report Builder":"Report",
+ "Collections Agent":"Collections","Expense Auditor":"Expense"};
+var currentDept="All", currentList=AGENTS, sortKey="net", sortDir=-1,
+    searchTerm="", selectedAgent="Support Copilot";
+function monthlyNet(a,i){return a.saved*SAVE_W[i]+MARGIN*a.revenue*SAVE_W[i]-a.cost*COST_W[i]-a.rework*SAVE_W[i];}
+var toastTimer=null;
+function toast(msg){var t=el("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+/* animated KPI values */
+var prevVals={};
+function tween(id,to,fmt){
+  var node=el(id), from=(id in prevVals)?prevVals[id]:0; prevVals[id]=to;
+  if(REDUCED||from===to){node.textContent=fmt(to);return;}
+  var t0=null;
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/650,1),e=1-Math.pow(1-p,3);
+    node.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+
+/* ============ HERO: counters, sparkline, feed ============ */
+function animateCount(elm){
+  var target=+elm.getAttribute("data-count"), k=elm.getAttribute("data-fmt")==="k";
+  if(REDUCED){elm.textContent=k?fmtN(target):target;return;}
+  var t0=null;
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);
+    elm.textContent=fmtN(target*e);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+document.querySelectorAll("[data-count]").forEach(animateCount);
+var spark=el("sparkLine");
+if(spark&&!REDUCED){var L=spark.getTotalLength();
+  spark.style.strokeDasharray=L;spark.style.strokeDashoffset=L;
+  spark.getBoundingClientRect();
+  spark.style.transition="stroke-dashoffset 1.8s ease .2s";spark.style.strokeDashoffset="0";}
+
+var FEED=[
+ ["Support Copilot","resolved 412 tickets today","+$836","pos"],
+ ["Lead Qualifier","booked 18 meetings this week","+$5,940","pos"],
+ ["Voice Triage","error rate above 5% threshold","−$214","neg"],
+ ["Invoice Agent","processed 640 invoices, 99.1% clean","+$1,512","pos"],
+ ["Outreach Agent","pipeline influenced this month","+$24,800","pos"],
+ ["Report Builder","9 reports needed human fixes","−$54","neg"],
+ ["Expense Auditor","caught 31 policy violations","+$930","pos"],
+ ["Collections Agent","recovered overdue payments","+$8,640","pos"]
+];
+var feedIdx=0, feedList=el("feedList");
+function pushFeed(){
+  var f=FEED[feedIdx%FEED.length];feedIdx++;
+  var d=document.createElement("div");d.className="feed-item";
+  d.innerHTML="<span><b>"+f[0]+"</b> "+f[1]+"</span><span class='amt "+f[3]+"'>"+f[2]+"</span>";
+  feedList.insertBefore(d,feedList.firstChild);
+  while(feedList.children.length>4)feedList.removeChild(feedList.lastChild);
+}
+for(var i=0;i<4;i++)pushFeed();
+if(!REDUCED)setInterval(pushFeed,3400);
+
+/* agent ticker strip */
+(function(){
+  var items=AGENTS.map(function(a){
+    return "<span><b>"+a.name+"</b> net <span class='"+(a.net>=0?"pos":"neg")+"'>"+fmt$(a.net)+
+      "</span> · ROI "+(a.roi>=0?"+":"−")+Math.abs(a.roi*100).toFixed(0)+"% · errors "+pct(a.err)+"</span>";
+  }).join('<span style="color:var(--line2)">◆</span>');
+  el("tickerTrack").innerHTML=items+'<span style="color:var(--line2)">◆</span>'+items+'<span style="color:var(--line2)">◆</span>';
+})();
+
+/* ============ WORKFLOW ANIMATION ============ */
+var WF=[
+ {lbl:"Request",tm:"0.0s",icon:'<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+  title:"1 · A request arrives",desc:"A customer message, invoice, lead or report request lands — at 2 pm or 2 am. The clock and the cost meter start together.",
+  metric:"24/7",mlbl:"no queue, no shift gap"},
+ {lbl:"Agent thinks",tm:"0.4s",icon:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  title:"2 · The agent reasons",desc:"It reads the request, classifies intent and plans the steps. This is where tokens are spent — so this is where cost-per-task is won or lost.",
+  metric:"$0.41",mlbl:"avg. model cost per task"},
+ {lbl:"Tools act",tm:"2.1s",icon:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>',
+  title:"3 · Tools do the work",desc:"CRM lookups, payment checks, document generation — the agent calls real systems instead of just chatting about them.",
+  metric:"3.2",mlbl:"tool calls per task"},
+ {lbl:"Human check",tm:"2.6s",icon:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
+  title:"4 · Guardrails verify",desc:"Every claim is checked against source data before it reaches a customer. Low confidence? A human steps in — and that rework is charged to the agent.",
+  metric:"96.2%",mlbl:"pass without correction"},
+ {lbl:"Value logged",tm:"2.8s",icon:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+  title:"5 · Outcome, priced",desc:"Task closed. Cost, time saved, revenue touched and any error are written to the ledger — the exact rows behind the dashboard below.",
+  metric:"+$1.21",mlbl:"net value on this task"}
+];
+var wfSteps=el("wfSteps"), wfCur=0, wfTimer=null, wfPlaying=true;
+WF.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";b.className="wf-step";
+  b.setAttribute("aria-label","Stage "+(i+1)+": "+s.lbl);
+  b.innerHTML='<span class="dot"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+s.icon+"</svg></span>"+
+    '<span class="lbl">'+s.lbl+'</span><br><span class="tm">'+s.tm+"</span>";
+  b.addEventListener("click",function(){setWF(i);restartWF();});
+  wfSteps.appendChild(b);
+});
+function setWF(i){
+  wfCur=i;
+  var pctPos = i/(WF.length-1)*100;
+  /* packet travels between first and last dot centres */
+  var track=wfSteps.parentElement, w=track.clientWidth, stepW=w/WF.length;
+  el("wfPacket").style.left=(stepW/2 + i*stepW)+"px";
+  el("wfFill").style.width=(stepW/2 + i*stepW)+"px";
+  Array.prototype.forEach.call(wfSteps.children,function(c,j){
+    c.classList.toggle("active",j===i);c.classList.toggle("done",j<i);});
+  el("wfTitle").textContent=WF[i].title;
+  el("wfDesc").textContent=WF[i].desc;
+  el("wfMetric").textContent=WF[i].metric;
+  el("wfMetricLbl").textContent=WF[i].mlbl;
+}
+function restartWF(){clearInterval(wfTimer);
+  if(wfPlaying&&!REDUCED)wfTimer=setInterval(function(){setWF((wfCur+1)%WF.length);},2600);}
+el("wfPlay").addEventListener("click",function(){
+  wfPlaying=!wfPlaying;
+  this.textContent=wfPlaying?"❚❚ Pause journey":"▶ Play journey";
+  this.classList.toggle("on",wfPlaying);restartWF();
+});
+setWF(0);restartWF();
+window.addEventListener("resize",function(){setWF(wfCur);});
+
+/* ============ JOURNEY COMPARE ============ */
+var PATHS={
+ ai:{color:"#b8f135",rows:[
+   ["Time to resolve","14 seconds",4],["Cost per task","$0.79",40],
+   ["First response","4 seconds",3],["Needs correction","3.1% of tasks",65]],
+  verdict:"<b>Agent path wins on speed and cost.</b> At 48,200 tickets, that $1.21 gap per task is worth $58k in six months — $53k even after paying for its mistakes."},
+ human:{color:"#93a7bd",rows:[
+   ["Time to resolve","3.9 hours",100],["Cost per task","$2.00",100],
+   ["First response","47 minutes",100],["Needs correction","4.8% of tasks",100]],
+  verdict:"<b>Humans aren't error-free either</b> — 4.8% of human-handled tickets need correction in this demo. The honest comparison is agent vs human, not agent vs perfect."}
+};
+function renderPath(key){
+  var p=PATHS[key];
+  el("vsBars").innerHTML=p.rows.map(function(r){
+    return '<div class="vs-row"><div class="vr-head"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'+
+      '<div class="bar-track"><div class="bar-fill" style="width:'+r[2]+'%;background:'+p.color+'"></div></div></div>';
+  }).join("");
+  el("jVerdict").innerHTML=p.verdict;
+}
+document.querySelectorAll("[data-path]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("[data-path]").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");renderPath(b.getAttribute("data-path"));
+  });
+});
+renderPath("ai");
+
+/* ============ CHART BUILDERS (hand-authored SVG) ============ */
+function niceMax(v){var p=Math.pow(10,Math.floor(Math.log10(v)));
+  var n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+
+function chartMonthly(list){
+  var spend=sum(list,"cost"), saved=sum(list,"saved");
+  var W=460,H=268,pl=54,pr=8,pt=14,pb=30, iw=W-pl-pr, ih=H-pt-pb;
+  var vals=MONTHS.map(function(m,i){return{sp:spend*COST_W[i],sv:saved*SAVE_W[i]};});
+  var max=niceMax(Math.max.apply(null,vals.map(function(v){return Math.max(v.sp,v.sv);}))*1.08);
+  var gw=iw/6, bw=Math.min(24,gw*0.32), s="";
+  for(var g=0;g<=4;g++){var y=pt+ih-(ih*g/4),v=max*g/4;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#1c2a3d" stroke-width="1"/>';
+    s+='<text class="axis-t" x="'+(pl-6)+'" y="'+(y+3)+'" text-anchor="end">'+fmt$(v)+"</text>";}
+  vals.forEach(function(v,i){
+    var cx=pl+gw*i+gw/2;
+    [["sp","#39d5e8",-bw-2],["sv","#b8f135",2]].forEach(function(c){
+      var h=ih*v[c[0]]/max;
+      s+='<rect x="'+(cx+c[2])+'" y="'+(pt+ih-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="'+c[1]+'"><title>'+
+        MONTHS[i]+" "+(c[0]==="sp"?"AI spend ":"labour avoided ")+fmtFull(v[c[0]])+"</title></rect>";});
+    s+='<text class="axis-t" x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+MONTHS[i]+"</text>";
+  });
+  return '<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Monthly AI spend versus labour avoided, grouped bars">'+s+"</svg>";
+}
+
+function chartWaterfall(list){
+  var saved=sum(list,"saved"), margin=MARGIN*sum(list,"revenue"),
+      cost=sum(list,"cost"), rework=sum(list,"rework"),
+      net=saved+margin-cost-rework;
+  var steps=[
+    {lbl:["Labour","saved"],v:saved,c:"#b8f135"},
+    {lbl:["Revenue","margin"],v:margin,c:"#39d5e8"},
+    {lbl:["AI","spend"],v:-cost,c:"#ff5d6c"},
+    {lbl:["Rework","cost"],v:-rework,c:"#ffb224"},
+    {lbl:["Net","value"],v:net,c:"#eef4fb",total:true}];
+  var W=460,H=268,pl=10,pr=10,pt=26,pb=42,iw=W-pl-pr,ih=H-pt-pb;
+  var peak=saved+margin, max=niceMax(Math.max(peak,net)*1.05);
+  var bw=iw/steps.length, run=0, s="";
+  s+='<line x1="'+pl+'" y1="'+(pt+ih)+'" x2="'+(W-pr)+'" y2="'+(pt+ih)+'" stroke="#263850"/>';
+  steps.forEach(function(st,i){
+    var from=st.total?0:run, to=st.total?st.v:run+st.v;
+    var y1=pt+ih-ih*Math.max(from,to)/max, h=Math.max(3,ih*Math.abs(to-from)/max);
+    var x=pl+bw*i+bw*0.18, w=bw*0.64;
+    if(i>0&&!st.total){var py=pt+ih-ih*run/max;
+      s+='<line x1="'+(pl+bw*(i-1)+bw*0.82)+'" y1="'+py+'" x2="'+x+'" y2="'+py+'" stroke="#3a506e" stroke-dasharray="3 3"/>';}
+    s+='<rect x="'+x+'" y="'+y1+'" width="'+w+'" height="'+h+'" rx="4" fill="'+st.c+'"><title>'+
+      st.lbl.join(" ")+" "+fmtFull(st.v)+"</title></rect>";
+    s+='<text class="val-t" x="'+(x+w/2)+'" y="'+(y1-6)+'" text-anchor="middle" font-weight="600">'+
+      (st.v<0?"−":"")+fmt$(Math.abs(st.v)).replace("−","")+"</text>";
+    s+='<text class="axis-t" x="'+(x+w/2)+'" y="'+(H-24)+'" text-anchor="middle">'+st.lbl[0]+"</text>";
+    s+='<text class="axis-t" x="'+(x+w/2)+'" y="'+(H-11)+'" text-anchor="middle">'+st.lbl[1]+"</text>";
+    if(!st.total)run=to;
+  });
+  return '<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Waterfall from labour saved and revenue margin, minus AI spend and rework, to net value">'+s+"</svg>";
+}
+
+function hBars(rows,maxVal,fmtVal,threshold){
+  var W=460,rowH=threshold?34:46,pl=122,pr=52,pt=6,pb=threshold?22:8;
+  var H=pt+rows.length*rowH+pb, iw=W-pl-pr, s="";
+  rows.forEach(function(r,i){
+    var y=pt+i*rowH;
+    s+='<text class="row-t" x="'+(pl-10)+'" y="'+(y+(threshold?16:12))+'" text-anchor="end">'+r.name+"</text>";
+    r.bars.forEach(function(b,j){
+      var by=y+(threshold?4:j*17), bh=threshold?15:13;
+      var w=Math.max(2,iw*b.v/maxVal);
+      s+='<rect x="'+pl+'" y="'+by+'" width="'+w+'" height="'+bh+'" rx="4" fill="'+b.c+'"><title>'+
+        r.name+" "+b.lbl+" "+fmtVal(b.v)+"</title></rect>";
+      s+='<text class="val-t" x="'+(pl+w+6)+'" y="'+(by+bh-2)+'">'+fmtVal(b.v)+"</text>";
+    });
+  });
+  if(threshold){
+    var tx=pl+iw*threshold/maxVal;
+    s+='<line x1="'+tx+'" y1="'+pt+'" x2="'+tx+'" y2="'+(H-pb+4)+'" stroke="#ff5d6c" stroke-dasharray="4 4"/>';
+    s+='<text class="axis-t" x="'+tx+'" y="'+(H-6)+'" text-anchor="middle" fill="#ff5d6c">5% fix-first line</text>';
+  }
+  return '<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img">'+s+"</svg>";
+}
+
+function chartHuman(list){
+  var rows=list.slice().sort(function(a,b){return b.saved/b.tasks-a.saved/a.tasks;}).map(function(a){
+    return{name:a.name,bars:[
+      {v:a.saved/a.tasks,c:"#5f748c",lbl:"human cost per task"},
+      {v:a.cost/a.tasks,c:"#39d5e8",lbl:"AI cost per task"}]};});
+  var max=niceMax(Math.max.apply(null,rows.map(function(r){
+    return Math.max(r.bars[0].v,r.bars[1].v);}))*1.12);
+  return hBars(rows,max,function(v){return "$"+v.toFixed(2);},null);
+}
+function chartErrors(list){
+  var rows=list.slice().sort(function(a,b){return b.err-a.err;}).map(function(a){
+    return{name:a.name,bars:[{v:a.err*100,c:a.err>0.05?"#ff5d6c":"#ffb224",lbl:"error rate"}]};});
+  var max=niceMax(Math.max.apply(null,rows.map(function(r){return r.bars[0].v;}))*1.15);
+  return hBars(rows,max,function(v){return v.toFixed(1)+"%";},5);
+}
+
+function chartCumulative(list){
+  var W=460,H=268,pl=54,pr=14,pt=18,pb=30,iw=W-pl-pr,ih=H-pt-pb;
+  var monthly=MONTHS.map(function(m,i){
+    return list.reduce(function(s,a){return s+monthlyNet(a,i);},0);});
+  var cum=[],run=0;monthly.forEach(function(v){run+=v;cum.push(run);});
+  var max=niceMax(Math.max.apply(null,cum.concat([1]))*1.08);
+  var min=Math.min(0,Math.min.apply(null,monthly.concat(cum)));
+  var span=max-min, gw=iw/6, s="";
+  function Y(v){return pt+ih-(v-min)/span*ih;}
+  for(var g=0;g<=4;g++){var v=min+span*g/4,y=Y(v);
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#1c2a3d"/>';
+    s+='<text class="axis-t" x="'+(pl-6)+'" y="'+(y+3)+'" text-anchor="end">'+fmt$(v)+"</text>";}
+  monthly.forEach(function(v,i){
+    var cx=pl+gw*i+gw/2,bw=Math.min(30,gw*0.44);
+    var y0=Y(Math.max(v,0)),y1=Y(Math.min(v,0));
+    s+='<rect x="'+(cx-bw/2)+'" y="'+y0+'" width="'+bw+'" height="'+Math.max(2,y1-y0)+
+      '" rx="4" fill="'+(v>=0?"#39d5e8":"#ff5d6c")+'" opacity=".75"><title>'+MONTHS[i]+
+      " net "+fmtFull(v)+"</title></rect>";
+    s+='<text class="axis-t" x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+MONTHS[i]+"</text>";
+  });
+  var pts=cum.map(function(v,i){return (pl+gw*i+gw/2)+","+Y(v);});
+  s+='<polygon points="'+(pl+gw/2)+","+Y(0)+" "+pts.join(" ")+" "+(pl+gw*5+gw/2)+","+Y(0)+
+    '" fill="rgba(184,241,53,.12)"/>';
+  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#b8f135" stroke-width="2.5" stroke-linejoin="round"/>';
+  cum.forEach(function(v,i){
+    s+='<circle cx="'+(pl+gw*i+gw/2)+'" cy="'+Y(v)+'" r="3.5" fill="#b8f135"><title>Cumulative by '+
+      MONTHS[i]+": "+fmtFull(v)+"</title></circle>";});
+  s+='<text class="val-t" x="'+(pl+gw*5+gw/2)+'" y="'+(Y(cum[5])-10)+'" text-anchor="middle" font-weight="700">'+
+    fmt$(cum[5])+"</text>";
+  return '<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Monthly net value bars with cumulative net value line">'+s+"</svg>";
+}
+
+function chartDonut(list){
+  var total=sum(list,"cost"), R=74, C=2*Math.PI*R, off=0, s="";
+  var sorted=list.slice().sort(function(a,b){return b.cost-a.cost;});
+  sorted.forEach(function(a,i){
+    var frac=a.cost/total, len=Math.max(0,frac*C-2);
+    s+='<circle cx="95" cy="95" r="'+R+'" fill="none" stroke="'+PALETTE[AGENTS.indexOf(a)%PALETTE.length]+
+      '" stroke-width="26" stroke-dasharray="'+len+" "+(C-len)+'" stroke-dashoffset="'+(-off)+
+      '" transform="rotate(-90 95 95)"><title>'+a.name+" "+fmtFull(a.cost)+" ("+pct(frac,0)+")</title></circle>";
+    off+=frac*C;
+  });
+  s+='<text x="95" y="92" text-anchor="middle" fill="#eef4fb" font-size="24" font-weight="800" font-family="Sora,sans-serif">'+fmt$(total)+"</text>";
+  s+='<text x="95" y="112" text-anchor="middle" class="axis-t">AI SPEND</text>';
+  var legend=sorted.map(function(a){
+    return "<div><span><i style='background:"+PALETTE[AGENTS.indexOf(a)%PALETTE.length]+"'></i>"+a.name+
+      "</span><b>"+fmt$(a.cost)+" · "+pct(a.cost/total,0)+"</b></div>";}).join("");
+  return '<div class="donut-wrap"><svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Donut chart of AI spend share by agent">'+
+    s+'</svg><div class="donut-legend">'+legend+"</div></div>";
+}
+
+function chartScatter(list){
+  var W=460,H=300,pl=48,pr=20,pt=16,pb=38,iw=W-pl-pr,ih=H-pt-pb;
+  var xMax=9, yMin=-50, yMax=190, s="";
+  function X(v){return pl+iw*v/xMax;}
+  function Y(v){return pt+ih-(v-yMin)/(yMax-yMin)*ih;}
+  [-50,0,50,100,150].forEach(function(v){
+    s+='<line x1="'+pl+'" y1="'+Y(v)+'" x2="'+(W-pr)+'" y2="'+Y(v)+'" stroke="'+(v===0?"#3a506e":"#1c2a3d")+'"/>';
+    s+='<text class="axis-t" x="'+(pl-6)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+v+"%</text>";});
+  [0,3,6,9].forEach(function(v){
+    s+='<text class="axis-t" x="'+X(v)+'" y="'+(H-22)+'" text-anchor="middle">'+v+"%</text>";});
+  s+='<line x1="'+X(5)+'" y1="'+pt+'" x2="'+X(5)+'" y2="'+(pt+ih)+'" stroke="#ff5d6c" stroke-dasharray="4 4" opacity=".7"/>';
+  s+='<text class="axis-t" x="'+(X(5)+5)+'" y="'+(pt+10)+'" fill="#ff5d6c">5% error line</text>';
+  s+='<text class="axis-t" x="'+(pl+iw/2)+'" y="'+(H-6)+'" text-anchor="middle">ERROR RATE →</text>';
+  list.forEach(function(a,i){
+    var cx=X(a.err*100), cy=Y(Math.max(yMin,Math.min(yMax,a.roi*100)));
+    var r=6+Math.sqrt(a.tasks)/22;
+    var anchor=cx>W-120?"end":"start", lx=anchor==="end"?cx-r-5:cx+r+5;
+    s+='<circle class="bubble" data-agent="'+a.name+'" cx="'+cx+'" cy="'+cy+'" r="'+r+
+      '" fill="'+DEPT_COLORS[a.dept]+'" fill-opacity=".78" stroke="'+DEPT_COLORS[a.dept]+
+      '"><title>'+a.name+" — ROI "+(a.roi*100).toFixed(0)+"%, errors "+pct(a.err)+", "+fmtN(a.tasks)+" tasks</title></circle>";
+    s+='<text class="row-t" x="'+lx+'" y="'+(cy+4)+'" text-anchor="'+anchor+'" font-size="11.5">'+SHORT[a.name]+"</text>";
+  });
+  return '<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Bubble chart of ROI versus error rate by agent">'+s+"</svg>";
+}
+
+function chartHeatmap(list){
+  var sorted=list.slice().sort(function(a,b){return b.net-a.net;});
+  var vals=[];sorted.forEach(function(a){MONTHS.forEach(function(m,i){vals.push(monthlyNet(a,i));});});
+  var maxPos=Math.max.apply(null,vals.concat([1])), maxNeg=Math.abs(Math.min.apply(null,vals.concat([-1])));
+  var s='<div class="heat"><div class="heat-row"><span></span>'+
+    MONTHS.map(function(m){return '<span class="heat-head">'+m.toUpperCase()+"</span>";}).join("")+"</div>";
+  sorted.forEach(function(a){
+    s+='<div class="heat-row"><span class="heat-name">'+SHORT[a.name]+"</span>";
+    MONTHS.forEach(function(m,i){
+      var v=monthlyNet(a,i), bg;
+      if(v>=0)bg="rgba(184,241,53,"+(0.08+0.5*v/maxPos).toFixed(2)+")";
+      else bg="rgba(255,93,108,"+(0.12+0.55*Math.abs(v)/maxNeg).toFixed(2)+")";
+      s+='<span class="heat-cell" style="background:'+bg+'" title="'+a.name+" · "+m+" net "+fmtFull(v)+'">'+fmt$(v)+"</span>";
+    });
+    s+="</div>";
+  });
+  return s+"</div>";
+}
+
+/* ============ AGENT DETAIL ============ */
+var NEXT_ACTION={
+ "Voice Triage":"Pause or re-route this agent: a smaller model with human confirmation on every call, and no scale-up until accuracy clears 95%.",
+ "Report Builder":"Add a verification step that re-checks every figure against source data before a report ships — it removes most of the rework for ~4% more tokens.",
+ "Outreach Agent":"Double its volume: it is capacity-constrained, not demand-constrained, and each extra task carries the highest revenue margin in the fleet.",
+ "Lead Qualifier":"Feed it more top-of-funnel leads and clone its playbook into adjacent segments — the best ROI per dollar in Sales.",
+ "Support Copilot":"Expand coverage to the remaining ticket categories; it already handles the hardest volume at the lowest error-adjusted cost."
+};
+function renderDetail(list){
+  var a=list.filter(function(x){return x.name===selectedAgent;})[0]||
+        list.slice().sort(function(x,y){return y.net-x.net;})[0];
+  selectedAgent=a.name;
+  var status=a.net<0?'<span class="pill bad">Losing money</span>'
+    :a.err>0.05?'<span class="pill warn">Watch errors</span>'
+    :'<span class="pill good">Profitable</span>';
+  var verdict=a.net<0
+    ? "This agent destroys "+fmt$(Math.abs(a.net))+" over six months. Every extra task makes the number worse until accuracy or routing changes."
+    : "This agent creates "+fmt$(a.net)+" of net value — $"+(a.net/a.tasks).toFixed(2)+" on every one of its "+fmtN(a.tasks)+" tasks, after paying for its own mistakes.";
+  var action=NEXT_ACTION[a.name]||(a.net<0
+    ? "Fix accuracy before volume: guardrails first, then re-measure for one month before deciding its future."
+    : a.err>0.05
+    ? "Scale carefully: add guardrails on the riskiest steps so error rate drops under 5% before volume grows."
+    : "Expand gradually into adjacent task types and re-check ROI monthly — it has earned more volume.");
+  /* ROI ring gauge, scale −50%..+200% */
+  var frac=Math.max(0,Math.min(1,(a.roi+0.5)/2.5)), R=62, C=2*Math.PI*R;
+  var ringColor=a.roi<0?"#ff5d6c":a.err>0.05?"#ffb224":"#b8f135";
+  var gauge='<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="ROI gauge for '+a.name+'">'+
+    '<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="#1c2a3d" stroke-width="13"/>'+
+    '<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+ringColor+'" stroke-width="13" stroke-linecap="round" '+
+    'stroke-dasharray="'+(frac*C)+" "+C+'" transform="rotate(-90 80 80)"/>'+
+    '<text x="80" y="80" text-anchor="middle" fill="#eef4fb" font-size="30" font-weight="800" font-family="Sora,sans-serif">'+
+    (a.roi>=0?"+":"−")+Math.abs(a.roi*100).toFixed(0)+"%</text>"+
+    '<text x="80" y="100" text-anchor="middle" class="axis-t">ROI</text></svg>';
+  /* monthly net trend */
+  var mv=MONTHS.map(function(m,i){return monthlyNet(a,i);});
+  var lo=Math.min.apply(null,mv.concat([0])), hi=Math.max.apply(null,mv.concat([1]));
+  var tw=340,th=120,tpl=8,tpr=8,tpt=16,tpb=22;
+  function TX(i){return tpl+(tw-tpl-tpr)*i/5;}
+  function TY(v){return tpt+(th-tpt-tpb)*(1-(v-lo)/(hi-lo||1));}
+  var trend='<svg class="chart" viewBox="0 0 '+tw+" "+th+'" role="img" aria-label="Monthly net value trend for '+a.name+'">'+
+    '<line x1="'+tpl+'" y1="'+TY(0)+'" x2="'+(tw-tpr)+'" y2="'+TY(0)+'" stroke="#263850"/>'+
+    '<polyline points="'+mv.map(function(v,i){return TX(i)+","+TY(v);}).join(" ")+
+    '" fill="none" stroke="'+ringColor+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    mv.map(function(v,i){return '<circle cx="'+TX(i)+'" cy="'+TY(v)+'" r="3.2" fill="'+ringColor+
+      '"><title>'+MONTHS[i]+" "+fmtFull(v)+"</title></circle>"+
+      '<text class="axis-t" x="'+TX(i)+'" y="'+(th-6)+'" text-anchor="middle">'+MONTHS[i]+"</text>";}).join("")+
+    '<text class="val-t" x="'+TX(5)+'" y="'+(TY(mv[5])-8)+'" text-anchor="end" font-weight="700">'+fmt$(mv[5])+"/mo</text></svg>";
+  var chips=list.slice().sort(function(x,y){return y.net-x.net;}).map(function(x){
+    return '<button class="chip-btn'+(x.name===a.name?" on":"")+'" type="button" data-agent-chip="'+x.name+'">'+SHORT[x.name]+"</button>";
+  }).join("");
+  el("agentDetail").innerHTML=
+    '<div class="detail-head"><div><h4>'+a.name+' '+status+"</h4><p>"+a.dept+" · "+verdict+"</p></div>"+
+    '<span class="demo-tag" style="padding:3px 9px">Demo data</span></div>'+
+    '<div class="agent-chips" role="group" aria-label="Inspect an agent">'+chips+"</div>"+
+    '<div class="detail-grid">'+
+      '<div class="gauge-wrap">'+gauge+'<div class="g-lbl">Return on AI spend</div></div>'+
+      '<div class="detail-stats">'+
+        '<div class="ds"><span>Net value</span><b style="color:'+(a.net>=0?"var(--lime)":"var(--red)")+'">'+fmt$(a.net)+"</b></div>"+
+        '<div class="ds"><span>Tasks</span><b>'+fmtN(a.tasks)+"</b></div>"+
+        '<div class="ds"><span>AI cost / task</span><b>$'+(a.cost/a.tasks).toFixed(2)+"</b></div>"+
+        '<div class="ds"><span>Human cost / task</span><b>$'+(a.saved/a.tasks).toFixed(2)+"</b></div>"+
+        '<div class="ds"><span>Error rate</span><b style="color:'+(a.err>0.05?"var(--red)":"var(--ink)")+'">'+pct(a.err)+"</b></div>"+
+        '<div class="ds"><span>Rework cost</span><b>'+fmt$(a.rework)+"</b></div>"+
+        '<div class="ds"><span>Hours returned</span><b>'+fmtN(a.hours)+"</b></div>"+
+        '<div class="ds"><span>Revenue influenced</span><b>'+(a.revenue?fmt$(a.revenue):"—")+"</b></div>"+
+      "</div>"+
+      "<div>"+trend+'<p class="cap" style="color:var(--faint);font-size:12.5px;margin:6px 0 0">Monthly net value, Jun–Nov. '+
+        (mv[5]>=mv[0]?"The trend is improving as the agent learns.":"The trend is worsening — intervene before it compounds.")+"</p></div>"+
+    "</div>"+
+    '<div class="next-action'+(a.net<0?" bad":"")+'"><b>Next action:</b> '+action+"</div>";
+  el("agentDetail").querySelectorAll("[data-agent-chip]").forEach(function(b){
+    b.addEventListener("click",function(){
+      selectedAgent=b.getAttribute("data-agent-chip");renderDashboard(currentDept);});
+  });
+}
+
+/* ============ DASHBOARD RENDER ============ */
+function renderDashboard(dept){
+  currentDept=dept;
+  var list=dept==="All"?AGENTS:AGENTS.filter(function(a){return a.dept===dept;});
+  currentList=list;
+  var cost=sum(list,"cost"),saved=sum(list,"saved"),rev=sum(list,"revenue"),
+      rework=sum(list,"rework"),tasks=sum(list,"tasks"),hours=sum(list,"hours"),
+      net=saved+MARGIN*rev-cost-rework, roi=net/cost;
+  var errTasks=list.reduce(function(s,a){return s+a.tasks*a.err;},0);
+  var losers=list.filter(function(a){return a.net<0;}).length;
+
+  tween("kNet",net,fmt$);
+  el("kNetSub").textContent="after spend & rework · "+list.length+" agent"+(list.length>1?"s":"")+
+    (losers?" · "+losers+" losing money":" · all profitable");
+  tween("kRoi",roi,function(v){return (v>=0?"+":"−")+Math.abs(v*100).toFixed(0)+"%";});
+  el("kRoiSub").textContent="every $1 of AI spend returns $"+(1+roi).toFixed(2)+" of value";
+  tween("kSpend",cost,fmt$);
+  el("kSpendSub").textContent="$"+(cost/tasks).toFixed(2)+" per task · "+fmtN(tasks)+" tasks";
+  tween("kHours",hours,fmtN);
+  el("kHoursSub").textContent="≈ "+(hours/160).toFixed(0)+" person-months handed back";
+  tween("kSave",saved,fmt$);
+  el("kSaveSub").textContent=(saved/cost).toFixed(2)+"× the AI spend it replaces";
+  tween("kRev",rev,fmt$);
+  el("kRevSub").textContent=fmt$(MARGIN*rev)+" margin counted in net value";
+  tween("kErr",errTasks/tasks,function(v){return pct(v);});
+  el("kErrSub").textContent=fmtN(errTasks)+" tasks fixed by humans · "+fmt$(rework)+" rework";
+  tween("kCpt",cost/tasks,function(v){return "$"+v.toFixed(2);});
+  el("kCptSub").textContent="vs $"+(saved/tasks).toFixed(2)+" human cost per task";
+
+  el("chartMonthly").innerHTML=chartMonthly(list);
+  el("chartWaterfall").innerHTML=chartWaterfall(list);
+  el("chartHuman").innerHTML=chartHuman(list);
+  el("chartErrors").innerHTML=chartErrors(list);
+  el("chartCumulative").innerHTML=chartCumulative(list);
+  el("chartDonut").innerHTML=chartDonut(list);
+  el("chartScatter").innerHTML=chartScatter(list);
+  el("chartHeatmap").innerHTML=chartHeatmap(list);
+  el("chartScatter").querySelectorAll(".bubble").forEach(function(b){
+    b.addEventListener("click",function(){
+      selectedAgent=b.getAttribute("data-agent");renderDashboard(currentDept);
+      el("agentDetail").scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"nearest"});
+    });
+  });
+
+  var rows=list.filter(function(a){
+    return !searchTerm||(a.name+" "+a.dept).toLowerCase().indexOf(searchTerm)>-1;
+  }).sort(function(a,b){
+    var va=a[sortKey],vb=b[sortKey];
+    return (typeof va==="string"?va.localeCompare(vb):va-vb)*sortDir;
+  });
+  document.querySelectorAll("th[data-sort]").forEach(function(th){
+    var on=th.getAttribute("data-sort")===sortKey;
+    th.classList.toggle("sorted",on);
+    th.setAttribute("data-dir",sortDir===1?"▲":"▼");
+  });
+  el("agentRows").innerHTML=rows.length?rows.map(function(a){
+    var status=a.net<0?'<span class="pill bad">Losing money</span>'
+      :a.err>0.05?'<span class="pill warn">Watch errors</span>'
+      :'<span class="pill good">Profitable</span>';
+    return "<tr"+(a.name===selectedAgent?' class="row-sel"':"")+"><td><button type='button' class='agent-link' data-agent-row='"+a.name+"'>"+a.name+"</button><br><span class='agent-dept'>"+a.dept+"</span></td>"+
+      '<td class="num" data-l="Tasks">'+fmtN(a.tasks)+"</td>"+
+      '<td class="num" data-l="AI spend">'+fmt$(a.cost)+"</td>"+
+      '<td class="num" data-l="Saved">'+fmt$(a.saved)+"</td>"+
+      '<td class="num" data-l="Revenue">'+(a.revenue?fmt$(a.revenue):"—")+"</td>"+
+      '<td class="num" data-l="Errors">'+pct(a.err)+"</td>"+
+      '<td class="num" data-l="Net value"><b>'+fmt$(a.net)+"</b></td>"+
+      '<td class="num '+(a.roi>=0?"roi-pos":"roi-neg")+'" data-l="ROI">'+(a.roi>=0?"+":"−")+Math.abs(a.roi*100).toFixed(0)+"%</td>"+
+      '<td data-l="Status">'+status+"</td></tr>";
+  }).join("")
+  :'<tr><td colspan="9" style="color:var(--muted)">No agents match that search in this department. Clear the search to see the full leaderboard.</td></tr>';
+  el("agentRows").querySelectorAll("[data-agent-row]").forEach(function(b){
+    b.addEventListener("click",function(){
+      selectedAgent=b.getAttribute("data-agent-row");renderDashboard(currentDept);
+      el("agentDetail").scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"nearest"});
+    });
+  });
+  renderDetail(list);
+
+  /* insights, computed from the same filtered list */
+  var best=list.slice().sort(function(a,b){return b.net-a.net;})[0];
+  var worst=list.slice().sort(function(a,b){return a.net-b.net;})[0];
+  var worstErr=list.slice().sort(function(a,b){return b.err-a.err;})[0];
+  var revAgent=list.slice().sort(function(a,b){return b.revenue-a.revenue;})[0];
+  el("insightGrid").innerHTML=
+   '<article class="insight"><span class="tag" style="color:var(--lime)">Star performer</span>'+
+   "<h3>"+best.name+" carries the programme</h3>"+
+   "<p>It creates <b>"+fmt$(best.net)+"</b> of net value at <b>+"+(best.roi*100).toFixed(0)+"% ROI</b> across "+
+   fmtN(best.tasks)+" tasks. Agents like this deserve more volume, not more scrutiny.</p></article>"+
+   '<article class="insight"><span class="tag" style="color:'+(worst.net<0?"var(--red)":"var(--amber)")+'">'+
+   (worst.net<0?"Biggest leak":"Thinnest margin")+"</span>"+
+   "<h3>"+worst.name+(worst.net<0?" loses "+fmt$(Math.abs(worst.net)):" barely breaks even")+"</h3>"+
+   "<p>Cost per task <b>$"+(worst.cost/worst.tasks).toFixed(2)+"</b> vs human <b>$"+(worst.saved/worst.tasks).toFixed(2)+
+   "</b>, with a <b>"+pct(worst.err)+"</b> error rate. Fix accuracy or routing before giving it another task.</p></article>"+
+   '<article class="insight"><span class="tag" style="color:var(--cyan)">Revenue engine</span>'+
+   "<h3>"+revAgent.name+" influences "+fmt$(revAgent.revenue)+"</h3>"+
+   "<p>That is <b>"+(rev?Math.round(revAgent.revenue/rev*100):0)+"%</b> of all agent-influenced revenue here, on "+
+   fmt$(revAgent.cost)+" of spend. Meanwhile the error tax across this view is <b>"+fmt$(rework)+
+   "</b> — led by "+worstErr.name+" at "+pct(worstErr.err)+".</p></article>";
+}
+document.querySelectorAll("[data-dept]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("[data-dept]").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");renderDashboard(b.getAttribute("data-dept"));
+  });
+});
+renderDashboard("All");
+
+/* leaderboard search + sorting */
+el("agentSearch").addEventListener("input",function(){
+  searchTerm=this.value.trim().toLowerCase();renderDashboard(currentDept);
+});
+document.querySelectorAll("th[data-sort]").forEach(function(th){
+  th.addEventListener("click",function(){
+    var k=th.getAttribute("data-sort");
+    if(sortKey===k)sortDir*=-1;
+    else{sortKey=k;sortDir=(k==="name")?1:-1;}
+    renderDashboard(currentDept);
+  });
+});
+
+/* export: CSV download + copyable executive summary */
+el("btnCsv").addEventListener("click",function(){
+  var head="Agent,Department,Tasks,AI spend (USD),Labour saved (USD),Revenue influenced (USD),Error rate,Rework cost (USD),Hours returned,Net value (USD),ROI";
+  var lines=currentList.slice().sort(function(a,b){return b.net-a.net;}).map(function(a){
+    return [a.name,a.dept,a.tasks,a.cost,a.saved,a.revenue,pct(a.err),Math.round(a.rework),
+      a.hours,Math.round(a.net),(a.roi*100).toFixed(0)+"%"].join(",");
+  });
+  var csv="AI Agent Cost & ROI — demo data (synthetic company, Jun-Nov 2026)\n"+head+"\n"+lines.join("\n");
+  var url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  var a=document.createElement("a");a.href=url;a.download="ai-agent-roi-demo.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},800);
+  toast("CSV downloaded — "+currentList.length+" agents, demo data");
+});
+el("btnCopy").addEventListener("click",function(){
+  var list=currentList,cost=sum(list,"cost"),saved=sum(list,"saved"),rev=sum(list,"revenue"),
+      rework=sum(list,"rework"),hours=sum(list,"hours"),tasks=sum(list,"tasks"),
+      net=saved+MARGIN*rev-cost-rework;
+  var best=list.slice().sort(function(a,b){return b.net-a.net;})[0];
+  var worst=list.slice().sort(function(a,b){return a.net-b.net;})[0];
+  var text="AI Agent ROI — executive summary (demo data, Jun–Nov 2026)\n"+
+    "Scope: "+(currentDept==="All"?"All departments":currentDept)+" · "+list.length+" agents · "+fmtN(tasks)+" tasks\n"+
+    "Net value created: "+fmtFull(net)+" ("+(net/cost>=0?"+":"−")+Math.abs(net/cost*100).toFixed(0)+"% ROI on "+fmtFull(cost)+" AI spend)\n"+
+    "Labour avoided: "+fmtFull(saved)+" · Revenue influenced: "+fmtFull(rev)+" · Hours returned: "+fmtN(hours)+"\n"+
+    "Error tax (rework): "+fmtFull(rework)+"\n"+
+    "Star performer: "+best.name+" ("+fmtFull(best.net)+" net)\n"+
+    (worst.net<0?"Biggest leak: "+worst.name+" ("+fmtFull(worst.net)+" net, "+pct(worst.err)+" errors) — fix or pause.\n":"")+
+    "Method: net = labour avoided + 30% margin on influenced revenue − AI spend − rework.";
+  function done(){toast("Executive summary copied");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("Copy not available in this browser");}
+    ta.remove();
+  }
+});
+
+/* recommendation figure, from data */
+var voice=AGENTS.filter(function(a){return a.name==="Voice Triage";})[0];
+el("recVoice").textContent=fmtFull(Math.abs(voice.net));
+
+/* ============ SIMULATOR (whole programme, annualised) ============ */
+var T={cost:sum(AGENTS,"cost"),saved:sum(AGENTS,"saved"),rev:sum(AGENTS,"revenue"),rework:sum(AGENTS,"rework")};
+var baseNet6=T.saved+MARGIN*T.rev-T.cost-T.rework;
+function renderSim(){
+  var cov=+el("simCov").value/100, cut=+el("simCost").value/100, err=+el("simErr").value/100;
+  el("simCovVal").textContent="+"+el("simCov").value+"%";
+  el("simCostVal").textContent="−"+el("simCost").value+"%";
+  el("simErrVal").textContent="−"+el("simErr").value+"%";
+  var extraAuto=(T.saved*cov - T.cost*cov*0.6)*2;   /* new savings minus added token cost */
+  var extraToken=T.cost*cut*2;
+  var extraRework=T.rework*err*2;
+  var projected=baseNet6*2+extraAuto+extraToken+extraRework;
+  el("simNet").textContent=fmt$(projected);
+  el("simDelta").innerHTML="vs <b>"+fmt$(baseNet6*2)+"</b> at today's run-rate — "+
+    "<b>+"+fmt$(extraAuto+extraToken+extraRework)+"</b> from these three levers alone.";
+  el("simB1").textContent="+"+fmt$(extraAuto);
+  el("simB2").textContent="+"+fmt$(extraToken);
+  el("simB3").textContent="+"+fmt$(extraRework);
+  var projSpend=T.cost*2*(1+cov*0.6)*(1-cut);
+  el("simSpend").textContent=fmt$(projSpend);
+  el("simRoi").textContent=(projected>=0?"+":"−")+Math.abs(projected/projSpend*100).toFixed(0)+"%";
+}
+["simCov","simCost","simErr"].forEach(function(id){
+  el(id).addEventListener("input",function(){
+    document.querySelectorAll("[data-preset]").forEach(function(b){b.classList.remove("on");});
+    renderSim();
+  });
+});
+document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-preset").split(",");
+    el("simCov").value=v[0];el("simCost").value=v[1];el("simErr").value=v[2];
+    document.querySelectorAll("[data-preset]").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");renderSim();
+    toast(b.textContent+" scenario applied");
+  });
+});
+renderSim();
+
+/* ============ NAV ACTIVE STATE ============ */
+if("IntersectionObserver" in window){
+  var navLinks={};
+  document.querySelectorAll("#topNav a").forEach(function(a){
+    navLinks[a.getAttribute("href").slice(1)]=a;});
+  var navIO=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){
+      Object.keys(navLinks).forEach(function(k){navLinks[k].classList.toggle("on",k===e.target.id);});
+    }});},{rootMargin:"-35% 0px -55% 0px"});
+  ["problem","workflow","journey","dashboard","insights","simulator","recommendations"]
+    .forEach(function(id){var n=el(id);if(n)navIO.observe(n);});
+}
+
+/* ============ SCROLL REVEAL ============ */
+if("IntersectionObserver" in window&&!REDUCED){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0,rootMargin:"0px 0px 18% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+}else{
+  document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("in");});
+}
+})();
+</script>
+</body>
+</html>
